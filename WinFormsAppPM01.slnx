@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="ClassLibrary1/MemberShipLibrary.csproj" Id="004aa03b-a95f-4352-8945-7ef2123f6d7b" />
+  <Project Path="MemberShipLibrary/MemberShipLibrary.csproj" />
   <Project Path="TestProject3.Tests/FitnessClub.Tests.csproj" Id="ad366e90-9359-4868-958e-34357b302d4e" />
   <Project Path="WinFormsAppPM01/WinFormsAppPM01.csproj" />
 </Solution>

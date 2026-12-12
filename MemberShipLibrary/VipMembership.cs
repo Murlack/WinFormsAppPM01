@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace WinFormsAppPM01.Classes
+﻿namespace MembershipLibrary
 {
     public class VipMembership : MemberShip
     {

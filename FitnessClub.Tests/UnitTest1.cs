@@ -1,9 +1,8 @@
-﻿using WinFormsAppPM01.Classes;
-
-namespace TestProject3.Tests
+﻿using MembershipLibrary;
+namespace FitnessClub.Tests
 {
     [TestFixture]
-    public class Tests
+    public class TestsCreateVipUser
     {
         [SetUp]
         public void Setup()

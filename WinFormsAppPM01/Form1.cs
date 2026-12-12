@@ -1,7 +1,4 @@
-using Microsoft.VisualBasic.ApplicationServices;
-using System;
-using WinFormsAppPM01.Classes;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using MembershipLibrary;
 namespace WinFormsAppPM01
 {
     public partial class Form1 : Form
