@@ -1,5 +1,3 @@
-using WinFormsAppPM01.Classes;
-using System;
 namespace WinFormsAppPM01
 {
     internal static class Program
@@ -8,8 +6,6 @@ namespace WinFormsAppPM01
         ///  The main entry point for the application.
         /// </summary>
         /// 
-
-        public static List<MemberShip> listMemberShips;
 
         [STAThread]
         static void Main()
