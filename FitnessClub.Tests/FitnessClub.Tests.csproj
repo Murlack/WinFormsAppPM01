@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ClassLibrary1\MemberShipLibrary.csproj" />
+    <ProjectReference Include="..\MemberShipLibrary\MemberShipLibrary.csproj" />
   </ItemGroup>
 
   <ItemGroup>
