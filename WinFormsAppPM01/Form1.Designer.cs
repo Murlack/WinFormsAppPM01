@@ -76,9 +76,9 @@
             label2.AutoSize = true;
             label2.Location = new Point(15, 64);
             label2.Name = "label2";
-            label2.Size = new Size(111, 20);
+            label2.Size = new Size(101, 20);
             label2.TabIndex = 3;
-            label2.Text = "Цена за месяц";
+            label2.Text = "Цена за день";
             // 
             // dateTimePicker1
             // 

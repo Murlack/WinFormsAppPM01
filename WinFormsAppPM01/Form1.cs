@@ -13,9 +13,12 @@ namespace WinFormsAppPM01
         }
         private bool FieldCheck()
         {
-            if (textBox1.Text.Length < 5 || Convert.ToInt32(maskedTextBox1.Text) <= 0 || dateTimePicker1.Value.Day != DateTime.Today.Day)
+            int length = textBox1.Text.Length;
+            int number = Convert.ToInt32(maskedTextBox1.Text);
+
+            if (length < 5 || number <= 0 || (!radioButton2.Checked && !radioButton1.Checked))
             {
-                MessageBox.Show($"Данные не полные {textBox1.Text.Length} {Convert.ToInt32(maskedTextBox1.Text)} {dateTimePicker1.Value}");
+                MessageBox.Show($"Данные неполные {textBox1.Text}; {maskedTextBox1.Text}; {radioButton1.Checked}; {radioButton2.Checked};");
 
                 return false;
             }
@@ -29,11 +32,11 @@ namespace WinFormsAppPM01
 
             foreach (var item in listVip)
             {
-                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate, true, item.HasPersonalTrainer);
+                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate, item.EndDate, true, item.HasPersonalTrainer,item.FinalPrice);
             }
             foreach (var item in listStandart)
             {
-                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate, false, false);
+                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate,item.EndDate, false, false, item.FinalPrice);
             }
         }
 
@@ -46,7 +49,8 @@ namespace WinFormsAppPM01
                     listStandart.Add(new StandardMembership(
                         ClientName: textBox1.Text,
                         StartDate: dateTimePicker1.Value,
-                        BasePrice: Convert.ToInt32(maskedTextBox1.Text)
+                        BasePrice: Convert.ToInt32(maskedTextBox1.Text),
+                        EndDate: dateTimePicker2.Value
                         ));
                 }
                 else if (radioButton1.Checked)
@@ -56,7 +60,8 @@ namespace WinFormsAppPM01
                         StartDate: dateTimePicker1.Value,
                         BasePrice: Convert.ToInt32(maskedTextBox1.Text),
                         hasPersonalTrainer: checkBox1.Checked,
-                        UserVip: radioButton1.Checked
+                        UserVip: radioButton1.Checked,
+                        EndDate: dateTimePicker2.Value
                         ));
                 }
 

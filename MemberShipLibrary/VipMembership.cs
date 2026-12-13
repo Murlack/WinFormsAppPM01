@@ -5,19 +5,22 @@
         public bool HasPersonalTrainer;
         public bool Vip;
         public VipMembership(
-            string ClientName = "default",
-            DateTime StartDate = default,
-            decimal BasePrice = 100,
-            bool hasPersonalTrainer = true,
-            bool UserVip = true) :
+            string ClientName,
+            DateTime StartDate,
+            DateTime EndDate,
+            decimal BasePrice,
+            bool hasPersonalTrainer,
+            bool UserVip) :
             base(
                 clientName: ClientName,
                 startDate: StartDate,
                 basePrice: BasePrice,
-                userVip: UserVip)
+                userVip: UserVip,
+                endDate: EndDate)
         {
             HasPersonalTrainer = hasPersonalTrainer;
             Vip = UserVip;
+            FinalPrice = CalculateFinalPrice();
         }
         public override decimal CalculateFinalPrice()
         {
