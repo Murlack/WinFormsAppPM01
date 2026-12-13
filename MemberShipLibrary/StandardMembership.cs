@@ -19,7 +19,7 @@
         {
             const int number = 500;
 
-            return (this.BasePrice * (DateTime.Today - this.StartDate).Days) + number;
+            return (BasePrice * (EndDate - StartDate).Days) + number;
         }
     }
 }

@@ -11,7 +11,7 @@ namespace FitnessClub.Tests
         }
 
         [TearDown]
-        public void Teardown() 
+        public void Teardown()
         {
             Console.WriteLine("Teardown test");
         }
@@ -28,16 +28,18 @@ namespace FitnessClub.Tests
             Assert.That(vipMembership.ClientName, Is.EqualTo(name));
         }
 
-        [TestCase(2000, 1, 1)]
-        public void TestCreateVIP_yearmonthday_200011(int year, int month, int day)
+        [Test]
+        public void TestCreateVIP_yearmonthday_today()
         {
             //Arrange
+            DateTime dateTime = DateTime.Today;
+
             VipMembership vipMembership = new VipMembership(
-                StartDate: new DateTime(year, month, day)
+                StartDate: dateTime
                 );
             Console.WriteLine($"vipMembership.StartDate: {vipMembership.StartDate}");
             //Assert
-            Assert.That(vipMembership.StartDate, Is.EqualTo(new DateTime(year, month, day)));
+            Assert.That(vipMembership.StartDate, Is.EqualTo(dateTime));
         }
 
         [TestCase(100)]
@@ -71,6 +73,26 @@ namespace FitnessClub.Tests
             Console.WriteLine($"vipMembership.Vip: {vipMembership.Vip}");
             //Assert
             Assert.That(vipMembership.Vip, Is.True);
+        }
+
+        [Test]
+        public void TestCreateVIP_FinalPrice_()
+        {
+            VipMembership vipMembership = new VipMembership(
+                StartDate: DateTime.Today,
+                BasePrice: 10,
+                hasPersonalTrainer: true,
+                UserVip: true
+                );
+
+            decimal result = vipMembership.CalculateFinalPrice();
+            const int number = 500;
+
+            decimal finalPrice = (vipMembership.BasePrice * (vipMembership.EndDate - vipMembership.StartDate).Days) + number;
+            finalPrice += (vipMembership.HasPersonalTrainer) ? 3000 : 0;
+            finalPrice = (finalPrice < 1) ? 0 : finalPrice;
+
+            Assert.That(result, Is.EqualTo(finalPrice));
         }
     }
 }
