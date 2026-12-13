@@ -29,7 +29,7 @@ namespace WinFormsAppPM01
 
             foreach (var item in listVip)
             {
-                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate,true, item.HasPersonalTrainer);
+                dataGridView1.Rows.Add(item.id, item.ClientName, item.BasePrice, item.StartDate, true, item.HasPersonalTrainer);
             }
             foreach (var item in listStandart)
             {
@@ -62,6 +62,11 @@ namespace WinFormsAppPM01
 
                 ShowData();
             }
+        }
+
+        private void maskedTextBox1_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
         }
     }
 }
