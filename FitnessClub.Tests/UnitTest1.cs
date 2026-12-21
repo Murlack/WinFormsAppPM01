@@ -17,6 +17,8 @@ namespace FitnessClub.Tests
         }
 
         [TestCase("Murlackovich Murlack mmm")]
+        [TestCase("1234")]
+        [TestCase("Murl")]
         public void TestCreateVIP_name_default(string name)
         {
             //Arrange
